@@ -22,7 +22,7 @@ function Header() {
     >
 
       {/* Logo + Name */}
-      <div className="flex items-center gap-3">
+      <div className="pl-28 flex items-center gap-3">
         <div className="text-white w-11 h-11 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-lg font-bold">
           PS
         </div>
@@ -37,7 +37,7 @@ function Header() {
       </div>
 
       {/* Navigation */}
-      <nav className="flex gap-25 text-2xl font-medium text-gray-300 ml-110">
+      <nav className="flex gap-24 text-2xl font-medium text-gray-300 ml-100">
         <a href="#home" className="nav-link">Home</a>
         <a href="#about" className="nav-link">About</a>
         <a href="#projects" className="nav-link">Projects</a>
