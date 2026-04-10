@@ -9,7 +9,7 @@ const HobbiesSection = () => {
   ];
 
   return (
-    <section className="flex flex-col bg-black text-white p-10 font-sans min-h-screen">
+    <section className="flex flex-col bg-[#030014] text-white p-10 font-sans min-h-screen">
       {/* Title */}
       <h1 className="text-4xl font-semibold mb-10 drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">
         Hobbies
@@ -36,16 +36,7 @@ const HobbiesSection = () => {
         ))}
       </div>
 
-      {/* Content Display Div (h-90) */}
-      <div className="w-full h-90 bg-[#0a0a0f] border border-white/5 rounded-3xl 
-                      flex items-center justify-center relative overflow-hidden shadow-2xl">
-        {/* Subtle background glow inside the div */}
-        <div className="absolute -top-20 -right-20 w-64 h-64 bg-[#5e5ce6]/10 blur-[100px] rounded-full" />
-        
-        <p className="text-gray-500 text-xl font-light italic drop-shadow-[0_0_8px_rgba(255,255,255,0.1)]">
-          Select a hobby to see more details...
-        </p>
-      </div>
+      
     </section>
   );
 };

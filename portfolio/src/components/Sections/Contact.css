@@ -1,9 +1,16 @@
 .contact-section {
-  padding: 6rem 0;
- 
-  background: rgb(0, 0, 0) !important;
-
+  background: #030014 !important; /* Deep dark blue to match skills */
+  overflow: hidden;
 }
+
+/* Ensure inputs autofill doesn't break the dark theme */
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px #030014 inset !important;
+  -webkit-text-fill-color: white !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 
 .contact-container {
   max-width: 1250px;

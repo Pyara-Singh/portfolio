@@ -2,7 +2,7 @@ import { Download, MapPin, Mail, Phone, Cpu } from "lucide-react";
 
 const Resume = () => {
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-start py-100 px-8">
+    <div className="min-h-screen bg-[#030014] flex flex-col items-center justify-start py-100 px-8">
       {/* Title */}
       <h1 className="text-7xl font-bold mb-12 bg-linear-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
         My Resume
