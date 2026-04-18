@@ -1,20 +1,19 @@
-import { useState } from 'react'
-import {useId } from 'react'
-import {useRef} from 'react'
 import Header from "./components/Layout/Header";
-import Home from "./components/Sections/Home";
+import Home from "./components/Sections/home";
 import './App.css'
 import AboutMe from './components/Sections/AboutMe';
-import AboutMeText from './components/Sections/AboutMeText'
-import Hobby from './components/Sections/Hobby'
-import Skills from './components/Sections/Skills';
-import Resume from './components/Sections/Resume';
-import Contact from './components/Sections/Contact';
+import AboutMeText from './components/Sections/AboutMeText';
+import Hobby from './components/Sections/Hobby';
+import Skills from './components/Sections/skills';
+import Resume from './components/Sections/resume';
+import Contact from './components/Sections/contact';
 import SkillsBars from './components/Sections/SkillsBars';
+import DeveloperCard from './components/Sections/DeveloperCard';
+import DeveloperCardsSection from './components/Sections/DeveloperCardsSection';
 function App() {
   return (
     <>
-      <Header />  
+      <Header />
       <Home />
       <AboutMe />
       <AboutMeText />
@@ -23,6 +22,7 @@ function App() {
       <SkillsBars />
       <Resume />
       <Contact />
+      <DeveloperCardsSection/>
     </>
   );
 }

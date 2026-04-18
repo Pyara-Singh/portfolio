@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import "./SkillsBars.css";
 
 const topRowCategories = [
@@ -61,46 +62,65 @@ const bottomRowCategories = [
   },
 ];
 
-const SkillsBars: React.FC = () => {
-  // A helper function so we don't repeat the card HTML multiple times
-  const renderCard = (category: any) => (
-    <div className="skills-card-wrapper" key={category.title}>
-      <div className="skills-card">
-        <h2 className="skills-header">{category.title}</h2>
-        <div className="skills-list">
-          {category.skills.map((skill: any) => (
-            <div key={skill.name} className="skill-item">
-              <div className="skill-info">
-                <span className="skill-name">{skill.name}</span>
-                <span className="skill-percentage">{skill.percentage}%</span>
-              </div>
-              <div className="progress-track">
-                <div
-                  className="progress-fill"
-                  style={{ width: `${skill.percentage}%` }}
-                ></div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+function AnimatedBar({ percentage }: { percentage: number }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.5 });
+
+  return (
+    <div className="progress-track" ref={ref}>
+      <motion.div
+        className="progress-fill"
+        initial={{ width: 0 }}
+        animate={inView ? { width: `${percentage}%` } : { width: 0 }}
+        transition={{ duration: 1.1, ease: "easeOut" }}
+      />
     </div>
   );
+}
 
+const renderCard = (category: any, cardIndex: number) => (
+  <motion.div
+    className="skills-card-wrapper"
+    key={category.title}
+    initial={{ opacity: 0, y: 40 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.2 }}
+    transition={{ duration: 0.6, delay: cardIndex * 0.1 }}
+  >
+    <div className="skills-card">
+      <h2 className="skills-header">{category.title}</h2>
+      <div className="skills-list">
+        {category.skills.map((skill: any, i: number) => (
+          <motion.div
+            key={skill.name}
+            className="skill-item"
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.07, duration: 0.5 }}
+          >
+            <div className="skill-info">
+              <span className="skill-name">{skill.name}</span>
+              <span className="skill-percentage">{skill.percentage}%</span>
+            </div>
+            <AnimatedBar percentage={skill.percentage} />
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  </motion.div>
+);
+
+const SkillsBars: React.FC = () => {
   return (
     <div className="Skills-section">
       <div className="skills-grid-container">
-        
-        {/* Top Row: 4 smaller cards */}
         <div className="skills-row-top">
-          {topRowCategories.map(renderCard)}
+          {topRowCategories.map((cat, i) => renderCard(cat, i))}
         </div>
-
-        {/* Bottom Row: 2 wider cards */}
         <div className="skills-row-bottom">
-          {bottomRowCategories.map(renderCard)}
+          {bottomRowCategories.map((cat, i) => renderCard(cat, i))}
         </div>
-
       </div>
     </div>
   );
