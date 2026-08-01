@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import "./Skills.css";
 
 type Skill = { name: string; logo: string; };
-type RowItem = { title: string; items: string[]; };
 
 const SKILLS: Skill[] = [
   { name: "Express", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" },

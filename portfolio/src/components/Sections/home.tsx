@@ -1,4 +1,3 @@
-import React from "react";
 import profile from "../../assets/profile.png";
 import Floating from "./Floating";
 import { motion } from "framer-motion";

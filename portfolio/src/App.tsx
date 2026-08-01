@@ -8,7 +8,6 @@ import Skills from './components/Sections/skills';
 import Resume from './components/Sections/resume';
 import Contact from './components/Sections/contact';
 import SkillsBars from './components/Sections/SkillsBars';
-import DeveloperCard from './components/Sections/DeveloperCard';
 import DeveloperCardsSection from './components/Sections/DeveloperCardsSection';
 function App() {
   return (
